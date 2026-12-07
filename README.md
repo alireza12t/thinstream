@@ -22,7 +22,7 @@
   <a href="https://github.com/alireza12t/thinstream/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/alireza12t/thinstream?label=release"></a>
   <a href="#chrome-edge-brave-arc-and-other-chromium-browsers"><img alt="Chrome, Edge, Brave, Arc" src="https://img.shields.io/badge/Chrome%20%C2%B7%20Edge%20%C2%B7%20Brave-supported-4285F4?logo=googlechrome&logoColor=white"></a>
   <a href="https://addons.mozilla.org/en-US/firefox/addon/thinstream-listen-mode-for-you/"><img alt="Firefox Add-ons" src="https://img.shields.io/amo/v/thinstream-listen-mode-for-you?label=Firefox%20Add-ons&logo=firefoxbrowser&logoColor=white&color=FF7139"></a>
-  <a href="#safari-on-mac"><img alt="Safari" src="https://img.shields.io/badge/Safari-supported-0FB5EE?logo=safari&logoColor=white"></a>
+  <a href="https://apps.apple.com/us/app/thinstream-for-youtube/id6834242807"><img alt="App Store: iPhone, iPad, Mac" src="https://img.shields.io/badge/App%20Store-iPhone%20%C2%B7%20iPad%20%C2%B7%20Mac-0D96F6?logo=appstore&logoColor=white"></a>
   <a href="#license"><img alt="License: PolyForm Noncommercial" src="https://img.shields.io/badge/license-PolyForm%20Noncommercial-555"></a>
 </p>
 
@@ -84,7 +84,9 @@ The same build is also on the [latest release](https://github.com/alireza12t/thi
 
 ### Safari on Mac
 
-Safari extensions ship inside a small Mac app, so this one is built with Xcode.
+Get **Thinstream for YouTube** free from the [App Store](https://apps.apple.com/us/app/thinstream-for-youtube/id6834242807). The same listing covers Mac, iPhone and iPad.
+
+To build it yourself instead: Safari extensions ship inside a small Mac app, so this one is built with Xcode.
 
 1. Clone this repo.
 2. Open `safari/Thinstream/Thinstream.xcodeproj` in Xcode.
@@ -93,7 +95,7 @@ Safari extensions ship inside a small Mac app, so this one is built with Xcode.
 
 ### iPhone and iPad
 
-The same Xcode project has a **Thinstream (iOS)** scheme and it compiles. It was tried on one iPhone through TestFlight on 2026-11-13 and worked. It is not on the App Store yet, so treat it as early. It only works on youtube.com in Safari, not inside the YouTube app.
+Get it free from the [App Store](https://apps.apple.com/us/app/thinstream-for-youtube/id6834242807). After installing, turn it on in Settings, Apps, Safari, Extensions, and allow it on youtube.com. It only works on youtube.com in Safari, not inside the YouTube app. The same Xcode project has a **Thinstream (iOS)** scheme if you want to build it yourself.
 
 ## How to use it
 
@@ -113,7 +115,7 @@ Checked on 2026-11-12 from each tool's own store page or site. If something here
 
 | Tool | Price | Browsers | Lowers data use | Hides the video | Transcript that follows the audio |
 |---|---|---|---|---|---|
-| **Thinstream** | Free | Chrome, Firefox, Safari | Yes, holds 144p | Yes | Yes |
+| **Thinstream** | Free | Chrome, Firefox, Safari on Mac, iPhone, iPad | Yes, holds 144p | Yes | Yes |
 | [Audio Only Youtube](https://chromewebstore.google.com/detail/audio-only-youtube/pkocpiliahoaohbolmkelakpiphnllog) | Free | Chrome | Aims for audio only | Yes | No |
 | [Music Mode for YouTube](https://chromewebstore.google.com/detail/music-mode-for-youtube/abbpaepbpakcpipajigmlpnhlnbennna) | Free | Chrome, Firefox | Lowers the quality of hidden videos | Yes | No |
 | [YouTube Listen Mode](https://chromewebstore.google.com/detail/youtube-listen-mode/pbhfgfcljjildhfdglggpjnahaclpdcj) | Free | Chrome | Yes, a setting drops it to 144p | Yes | No |

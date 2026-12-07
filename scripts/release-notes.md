@@ -20,6 +20,6 @@ Ad breaks in listen mode.
 
 **Safari**
 
-The Mac app is in App Store review. The iPhone app is in TestFlight.
+Get it from the App Store for Mac, iPhone and iPad: https://apps.apple.com/us/app/thinstream-for-youtube/id6834242807
 
 Free for noncommercial use under PolyForm Noncommercial 1.0.0.
