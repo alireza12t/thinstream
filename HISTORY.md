@@ -70,7 +70,7 @@ He asked for a way to see installs and use without intruding on privacy, then sa
 
 - 2026-11-18 reading: 14 downloads (Chrome 5, Firefox zip 9), 0 stars, 17 repo views from 6 visitors and 262 clones from 116 cloners in the last 14 days.
 - Done: `scripts/stats.mjs` prints the GitHub numbers and saves each day to `stats/history.json` (not in git). First reading 2026-11-13 UTC: 4 downloads, 0 stars, 0 repo views.
-- Done: the site shows "N downloads from GitHub" under the buttons once N reaches 100 (`MIN_DOWNLOADS` in `docs/index.html`). Adding `#stats` to the site address shows it at any number.
+- Done: the site shows "N downloads from GitHub" under the buttons once N reaches 100 (`MIN_DOWNLOADS` in `docs/index.html`). Adding `#stats` to the site address shows it at any number. Changed on 2026-12-11: the line now adds the App Store count and shows from 50, see the 2026-12-11 section.
 - The extension was not touched. No analytics service was signed up for, and no ping was added. The privacy texts are unchanged.
 - Done (he said "Yes, weekly" on 2026-11-12): a launchd job on his Mac runs `scripts/stats.mjs` every Monday at 10:15, so GitHub's 14 day traffic window loses no days. File: `~/Library/LaunchAgents/com.alireza12t.thinstream-stats.plist`, log: `~/Library/Logs/thinstream-stats.log`. Run once by hand through launchd, exit code 0. To remove it: `launchctl bootout gui/$(id -u)/com.alireza12t.thinstream-stats`, then move the plist to the Trash. If the Mac is off on a Monday that week is skipped, so a session working here should still run the script.
 - The `thinstream` skill has a "Numbers" section with all of this.
@@ -106,7 +106,7 @@ Audit: `SEO-AUDIT-2026-11-13.md`. Drift since 1.0.4 fixed in the repo: the site 
 - [ ] Run it in Safari on the Mac once (Xcode, Run, enable in Safari settings) and confirm the transcript loads.
 - [ ] Try the iOS build on a real iPhone. The panel is cramped at phone size, it probably wants to sit below the player.
 - [x] Firefox on addons.mozilla.org: live and public at 1.0.4 as "Thinstream: Listen Mode for YouTube" (checked on Mozilla's API 2026-11-18, slug `thinstream-listen-mode-for-you`). README, site button, FAQ, JSON-LD `sameAs` and llms.txt now point at the listing.
-- [ ] Site stats line: switch to (or add) the add-on's daily users from Mozilla's public API once it is above 0 (0 on 2026-11-18).
+- [ ] Site stats line: switch to (or add) the add-on's daily users from Mozilla's public API once it is above 0 (0 on 2026-11-18 and on 2026-12-11).
 - [ ] Chrome Web Store listing. Needs the one time $5 developer fee, so it is Alireza's call.
 - [x] Upload `assets/social-preview.png` in the GitHub repo settings (Social preview). Live check 2026-11-12: the custom image is set.
 - [ ] Demo videos, waiting for Alireza's approval (2026-11-12): `video/thinstream-short-9x16.mp4` (39 s, with a rivals beat) and `video/thinstream-long-16x9.mp4` (5:35, captions in `video/thinstream-long-16x9.srt`). Both use the local Qwen3-TTS voice "ryan" (free). Scripts, voice lines and chapters in `video/SCRIPT.md`, hook review in `video/REVIEW-hook-script.md`. Edits are in ChatCut projects "Thinstream short 9x16" (timeline "Short v4 (rivals)") and "Thinstream long 16x9" (timeline "Long v1 (voice)"). Build scripts in `video/build/`. Keep `video/build/` and the ChatCut projects until he approves; the text-only first short is in `video/build/out/`. New covers `video/covers/cover-*-v2.png` (approved by Alireza 2026-11-12) say "HOTEL WIFI? READ IT." over the real demo transcript (source `video/covers/src/*-v2.html`, rendered by `render-covers.mjs`); the old zoo covers are still beside them. The long video's popup shot shows 1.0.1. The release pack at `~/Desktop/Thinstream - Release Pack/` has both videos, `.en.srt` captions and the chapters.
@@ -145,9 +145,24 @@ Audit: `SEO-AUDIT-2026-11-13.md`. Drift since 1.0.4 fixed in the repo: the site 
 - App Store Connect, 2026-11-18: the iOS version page is renamed to 1.0.4 (same number as Firefox, his rule: one version across stores) and build 6 (1.0.4) is attached and saved. Not submitted. Mac 1.0.1 (build 2) still Waiting for Review since 2026-11-12.
 - [ ] iOS submit: upload screenshots by hand (the page blocks scripted uploads). iPhone slot takes 1206x2622: `iphone-*-6.3.png`. iPad 13 inch shots still needed (the iPad simulator had the extension switched on, no shots taken). Files were saved to `~/Desktop/Thinstream - Release Pack/app-store-ios/`. Then Add for Review with his yes.
 - [ ] Mac DMG on every GitHub release, next to the Chrome and Firefox zips (his ask, 2026-11-18). Blocked: no Developer ID Application certificate on this Mac (his paid account allows it, it was never created). He makes it in Xcode, Settings, Accounts, Manage Certificates, plus, Developer ID Application, and stores notary credentials with `xcrun notarytool store-credentials`. Then: archive the Mac app, export with Developer ID, notarize, staple, wrap in a DMG, attach to the release in `scripts/publish.sh`. Mac App Store and the DMG ship the same version.
-- 2026-11-18: local folder moved to the Trash at his request after everything was pushed. The Monday stats launchd job was switched off with it; `stats/history.json` was copied to the Release Pack folder.
+- 2026-11-18: local folder moved to the Trash at his request after everything was pushed. The Monday stats launchd job was switched off with it; `stats/history.json` was copied to `~/Desktop/Other Projects/Open Source Alternatives/Thinstream - Release Pack/stats-history.json`. Copy it to `stats/history.json` before running `scripts/stats.mjs` in a fresh clone, and copy it back before the clone goes to the Trash.
 
 ## 2026-12-07
 
 - App Store: "Thinstream for YouTube" 1.0.4 is live for iPhone, iPad and Mac since 2026-11-23 (iTunes lookup, US and CA, free). The iOS submit and Mac review items above are done.
 - Site, README, `llms.txt` and `scripts/release-notes.md` no longer say "not on the App Store yet". They link the listing, the README badge points at it, and the site JSON-LD lists it in `sameAs` with iOS and iPadOS in `operatingSystem`. Found by the SEO sweep (`~/Desktop/Alireza Toghiani/SEO-Sweep-2026-12/thinstream.md`): an AI search read the old lines and said there is no iPhone version.
+
+## 2026-12-11: download numbers
+
+Asked from the Ganjineh session, where the same kind of update was done. Numbers read on 2026-12-11:
+
+- App Store (Safari app, iPhone, iPad, Mac): 57 Total Downloads from 2026-11-23 (launch day) to 2026-12-10. Source: App Store Connect, Thinstream for YouTube, Analytics, Downloads: Total Downloads, from a screenshot he sent. Per day, read from the chart (approximate): Nov 23 0, 24 1, 25 1, 26 1, 27 7, 28 2, 29 7, 30 3, Dec 1 3, 2 5, 3 1, 4 6, 5 0, 6 4, 7 1, 8 6, 9 6, 10 3.
+- GitHub release zips: 22 (Chrome zip 9, Firefox zip 13), from `scripts/stats.mjs`. 0 stars, 0 forks.
+- Firefox Add-ons: 0 average daily users and 0 downloads in the last 7 days (Mozilla's public API). All-time store downloads need his sign-in on Mozilla's dashboard, not read.
+- Chrome Web Store: not listed, nothing to read.
+- Total shown on the site: 79 downloads (57 App Store, 22 GitHub). Firefox store downloads are not in it.
+
+Site change: the App Store number now lives in `docs/stats.json`, typed by hand, and the page adds it to GitHub's live count. He asked to show the number now ("let's show the number"), so `MIN_DOWNLOADS` went from 100 to 50. Details in `STATS.md`.
+
+- [ ] Update `docs/stats.json` by hand when he sends a new App Store Connect reading (Total Downloads, range from 2026-11-23).
+- [ ] Firefox all-time downloads: read Mozilla's developer dashboard with him signed in, if he wants Firefox in the total.

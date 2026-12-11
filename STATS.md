@@ -5,7 +5,7 @@ How to see how many people get and use Thinstream without touching their privacy
 ## The pick
 
 1. **Now: GitHub's own numbers.** `node scripts/stats.mjs` prints them. Free, nothing added to the extension, nothing new to disclose.
-2. **On the site: the download count, hidden until it is worth showing.** Alireza's call on 2026-11-12: show it for marketing, no dashboard, hide it while it is small. It appears by itself at 100 downloads.
+2. **On the site: the download count, hidden until it is worth showing.** Alireza's call on 2026-11-12: show it for marketing, no dashboard, hide it while it is small. It appears by itself at 50 downloads (100 until 2026-12-11), counting App Store and GitHub downloads.
 3. **Next: the store listings.** They are the only free way to get real install and active user numbers with no code in the extension. Firefox first, it costs nothing.
 4. **Not now: site analytics.** He does not want a dashboard. Notes are below if that changes.
 5. **No: a ping from inside the extension.** It would break the promise the project is built on. Details below so the decision is on record.
@@ -28,7 +28,9 @@ How to see how many people get and use Thinstream without touching their privacy
 - `scripts/stats.mjs` asks GitHub with `gh` and prints downloads per version and browser, stars, forks, watchers, repo views, clones and referrers.
 - Each run saves the day to `stats/history.json`. A second run on the same day refreshes that day. Traffic days that GitHub has already dropped stay in the file, so run it at least once every two weeks.
 - The history file stays out of git. It holds traffic numbers that are not public, he wants small numbers hidden, and a commit per run would be noise. The download counts themselves are already public on GitHub, so nothing is lost if the file goes missing except old traffic days.
-- `docs/index.html` shows one line under the buttons, "N downloads from GitHub", once N reaches 100 (`MIN_DOWNLOADS`). Stars join it at 20 (`MIN_STARS`). The page reads the live number from GitHub's public API, so there is nothing to update by hand.
+- `docs/index.html` shows one line under the buttons, "N downloads (A App Store, G GitHub)", once N reaches 50 (`MIN_DOWNLOADS`; it was 100 until 2026-12-11, when Alireza asked to show the number at 79). Stars join it at 20 (`MIN_STARS`).
+- G is read live from GitHub's public API. A, the App Store number, is typed by hand into `docs/stats.json` (`appStore.downloads`, with the date range and the day it was read). Take it from App Store Connect, Analytics, Downloads: Total Downloads, with the range starting at launch (2026-11-23). If `stats.json` fails to load, the line falls back to GitHub only, which stays hidden while it is under 50.
+- Firefox is not in the total. Mozilla's public API only gives average daily users (people, not downloads) and downloads in the last 7 days. The all-time store downloads are only on Mozilla's developer dashboard, behind his sign-in.
 - To see the line at any number, open the site with `#stats` on the end: https://alireza12t.github.io/thinstream/#stats
 - The wording says downloads, never users. That is what the number is.
 

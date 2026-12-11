@@ -256,12 +256,14 @@
 
 </div>
 <script>
-// Download count under the buttons. It asks GitHub's public API, the same company
-// that serves this page, and sets no cookie. The line stays hidden until the
-// number is worth showing. Add #stats to the address to see it at any number.
+// Download count under the buttons. App Store downloads are typed by hand into
+// stats.json (next to this page) from App Store Connect. GitHub zip downloads are
+// read live from GitHub's public API, the same company that serves this page.
+// No cookie. The line stays hidden until the total is worth showing. Add #stats
+// to the address to see it at any number.
 (function () {
-  var MIN_DOWNLOADS = 100; // show the line from this many downloads
-  var MIN_STARS = 20;      // add the stars from this many
+  var MIN_DOWNLOADS = 50; // show the line from this many downloads
+  var MIN_STARS = 20;     // add the stars from this many
   var line = document.getElementById('stats');
   var force = location.hash === '#stats';
   var api = 'https://api.github.com/repos/alireza12t/thinstream';
@@ -273,14 +275,25 @@
     b.textContent = count.toLocaleString('en-US');
     line.append(b, ' ' + (count === 1 ? one : many));
   };
-  json(api + '/releases?per_page=100').then(function (releases) {
-    var downloads = 0;
-    releases.forEach(function (rel) {
-      rel.assets.forEach(function (a) { downloads += a.download_count; });
+  var store = json('stats.json').then(function (s) {
+    return (s && s.appStore && s.appStore.downloads) || 0;
+  }).catch(function () { return 0; });
+  Promise.all([json(api + '/releases?per_page=100'), store]).then(function (got) {
+    var github = 0;
+    got[0].forEach(function (rel) {
+      rel.assets.forEach(function (a) { github += a.download_count; });
     });
+    var appStore = got[1];
+    var downloads = github + appStore;
     if (!force && downloads < MIN_DOWNLOADS) return;
     return json(api).catch(function () { return null; }).then(function (repo) {
-      part(downloads, 'download from GitHub', 'downloads from GitHub');
+      if (appStore) {
+        part(downloads, 'download', 'downloads');
+        line.append(' (' + appStore.toLocaleString('en-US') + ' App Store, ' +
+          github.toLocaleString('en-US') + ' GitHub)');
+      } else {
+        part(downloads, 'download from GitHub', 'downloads from GitHub');
+      }
       if (repo && (force || repo.stargazers_count >= MIN_STARS)) {
         line.append(' · ');
         part(repo.stargazers_count, 'star', 'stars');
